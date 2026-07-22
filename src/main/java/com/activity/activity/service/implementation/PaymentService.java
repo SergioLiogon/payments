@@ -23,8 +23,10 @@ import java.time.LocalDateTime;
 public class PaymentService implements IPaymentService {
 
     private final PaymentRepository paymentRepository;
-    public PaymentService(PaymentRepository paymentRepository){
+    private final MessageService messageService;
+    public PaymentService(PaymentRepository paymentRepository, MessageService messageService){
         this.paymentRepository = paymentRepository;
+        this.messageService = messageService;
     }
 
     @Override
@@ -56,8 +58,11 @@ public class PaymentService implements IPaymentService {
         PaymentValidator.validateTransition(p, paymentStatus);
         p.setPaymentStatus(PaymentStatus.valueOf(paymentStatus.getPaymentStatus()));
         p.setUpdated(LocalDateTime.now());
+
         try{
-            return PaymentResponse.toPaymentResponse(paymentRepository.save(p));
+            PaymentResponse response = PaymentResponse.toPaymentResponse(paymentRepository.save(p));
+            messageService.publishMessage(response);
+            return response;
         }catch (OptimisticLockingFailureException e){
             throw new  ApiRequestException(e.getMessage(), HttpStatus.CONFLICT);
         }

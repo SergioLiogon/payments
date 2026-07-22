@@ -4,8 +4,10 @@ import com.activity.activity.dtos.genericResponse.GenericResponse;
 import com.activity.activity.enums.PaymentStatus;
 import com.activity.activity.model.Payment;
 import com.activity.activity.utils.ToCurrency;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.springframework.data.domain.Page;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -13,6 +15,8 @@ import java.util.List;
 
 @Data
 @Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class PaymentResponse {
     private String id;
     private String concept;

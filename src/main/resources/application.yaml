@@ -1,3 +1,23 @@
 spring:
   application:
     name: activity
+  data:
+    mongodb:
+      host: ${MONGO_HOST:localhost}
+      port: ${MONGO_PORT:27017}
+      username: ${MONGO_USERNAME:root}
+      password: ${MONGO_PASSWORD:secret}
+      authentication-database: admin
+      database: ${MONGO_DATABASE:payments}
+  rabbitmq:
+    host: ${RABBITMQ_HOST:localhost}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:myuser}
+    password: ${RABBITMQ_PASSWORD:secret}
+
+rabbitmq:
+  exchange: ${RABBITMQ_EXCHANGE:payment.events}
+  routing-key: ${RABBITMQ_ROUTING_KEY:payment.status.changed}
+  queues:
+    notification: ${RABBITMQ_NOTIFICATION_QUEUE:payment.notification.queue}
+    audit: ${RABBITMQ_AUDIT_QUEUE:payment.audit.queue}

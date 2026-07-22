@@ -5,5 +5,6 @@ import lombok.Data;
 
 @Data
 public class PaymentStatusRequest {
+    private String id;
     private String paymentStatus;
 }

@@ -14,6 +14,6 @@ public class ToCurrency {
     public static BigDecimal toCurrencyResponse(Long val){
         if(val == null || val == 0) return new BigDecimal("0.0");
         BigDecimal bigDecimal = new BigDecimal(val);
-        return bigDecimal.divide(multiply, RoundingMode.UNNECESSARY);
+        return bigDecimal.divide(multiply, 2, RoundingMode.UNNECESSARY);
     }
 }
