@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://activity.example.com/schemas/payment.schema.json",
+  "title": "Payment",
+  "description": "Documento persistido en la colección MongoDB 'payment'. totalAmount se guarda en centavos (entero) para evitar errores de precisión con punto flotante; la API expone/recibe el monto como decimal (ej. 19.99) y hace la conversión.",
+  "type": "object",
+  "properties": {
+    "_id": {
+      "type": "string",
+      "description": "Identificador único del documento, generado automáticamente por MongoDB (ObjectId, representado como string de 24 caracteres hexadecimales)."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Campo de control de concurrencia optimista (@Version de Spring Data). Se incrementa en cada actualización; usado para detectar y rechazar escrituras concurrentes sobre el mismo documento."
+    },
+    "concept": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concepto o motivo del pago."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Descripción adicional del pago."
+    },
+    "quantity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 999999,
+      "description": "Cantidad de productos asociados al pago."
+    },
+    "totalAmount": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monto total del pago, en centavos (ej. $19.99 se guarda como 1999)."
+    },
+    "origin": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Quién realiza el pago."
+    },
+    "destinatary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "A quién se le paga."
+    },
+    "paymentStatus": {
+      "type": "string",
+      "enum": ["PENDING", "PROCESSING", "PAID", "FAILED", "CANCELLED", "REFUNDED", "EXPIRED"],
+      "description": "Estatus actual del pago. Las transiciones permitidas entre estatus están documentadas en docs/rabbitmq.md."
+    },
+    "created": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Fecha y hora de creación del pago."
+    },
+    "updated": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Fecha y hora de la última actualización de estatus. Null si el pago nunca cambió de estatus."
+    },
+    "deleted": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Reservado para borrado lógico (soft delete). No utilizado actualmente por la API."
+    }
+  },
+  "required": [
+    "_id",
+    "version",
+    "concept",
+    "description",
+    "quantity",
+    "totalAmount",
+    "origin",
+    "destinatary",
+    "paymentStatus",
+    "created"
+  ],
+  "additionalProperties": false
+}

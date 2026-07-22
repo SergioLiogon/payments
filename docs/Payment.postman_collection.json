@@ -1,0 +1,621 @@
+{
+  "info": {
+    "_postman_id": "9ccd4064-198c-46ff-b483-2d5a834ecba2",
+    "name": "Payment Copy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3907722"
+  },
+  "item": [
+    {
+      "name": "01 - Save",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "const response = pm.response.json();",
+              "",
+              "pm.test(\"Response has an id\", function () {",
+              "    pm.expect(response.id).to.be.a(\"string\").and.not.empty;",
+              "});",
+              "",
+              "pm.collectionVariables.set(\"paymentId\", response.id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"concept\": \"concepto\",\r\n    \"description\": \"descripcion\",\r\n    \"quantity\": 5000,\r\n    \"totalAmount\": 20,\r\n    \"origin\": \"sergio\",\r\n    \"destinatary\": \"gaby\",\r\n    \"paymentStatus\": \"PENDING\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{API_URL}}/api/v1/payment",
+          "host": [
+            "{{API_URL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payment"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"concept\": \"concepto\",\r\n    \"description\": \"descripcion\",\r\n    \"quantity\": 5000,\r\n    \"totalAmount\": 20,\r\n    \"origin\": \"sergio\",\r\n    \"destinatary\": \"gaby\",\r\n    \"paymentStatus\": \"PENDING\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": \"6a5f0ce5adf88cd803641317\",\n    \"concept\": \"concepto\",\n    \"description\": \"descripcion\",\n    \"quantity\": 5000,\n    \"totalAmount\": 20.00,\n    \"origin\": \"sergio\",\n    \"destinatary\": \"gaby\",\n    \"paymentStatus\": \"PENDING\",\n    \"created\": \"2026-07-20T23:08:37.164\"\n}"
+        },
+        {
+          "name": "Error - Validation failed (missing/invalid field)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"concept\": \"\",\r\n    \"description\": \"descripcion\",\r\n    \"quantity\": 5000,\r\n    \"totalAmount\": 20,\r\n    \"origin\": \"sergio\",\r\n    \"destinatary\": \"gaby\",\r\n    \"paymentStatus\": \"PENDING\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"httpStatus\": \"400 BAD_REQUEST\",\n    \"message\": \"Concept is not valid\",\n    \"throwable\": null,\n    \"timestamp\": \"2026-07-21T06:27:38.7547838Z\"\n}"
+        },
+        {
+          "name": "Error - Malformed JSON body",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{ esto no es json valido",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"httpStatus\": \"400 BAD_REQUEST\",\n    \"message\": \"JSON parse error: Unexpected character ('e' (code 101)): was expecting double-quote to start property name\",\n    \"throwable\": null,\n    \"timestamp\": \"2026-07-21T06:27:38.7853886Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "02 - Get All",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{API_URL}}/api/v1/payment?page=0&size=10",
+          "host": [
+            "{{API_URL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payment"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "0"
+            },
+            {
+              "key": "size",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment?page=0&size=10",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"results\": [\n        {\n            \"id\": \"6a5ecf5ca1706a245ba82253\",\n            \"concept\": \"concepto\",\n            \"description\": \"descripcion\",\n            \"quantity\": 5000,\n            \"totalAmount\": 20.00,\n            \"origin\": \"sergio\",\n            \"destinatary\": \"gaby\",\n            \"paymentStatus\": \"PAID\",\n            \"created\": \"2026-07-20T18:46:04.276\"\n        },\n        {\n            \"id\": \"6a5f0ce5adf88cd803641317\",\n            \"concept\": \"concepto\",\n            \"description\": \"descripcion\",\n            \"quantity\": 5000,\n            \"totalAmount\": 20.00,\n            \"origin\": \"sergio\",\n            \"destinatary\": \"gaby\",\n            \"paymentStatus\": \"PENDING\",\n            \"created\": \"2026-07-20T23:08:37.164\"\n        }\n    ],\n    \"totalResults\": 2,\n    \"total\": 2,\n    \"pages\": 1\n}"
+        }
+      ]
+    },
+    {
+      "name": "03 - Find By ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Returned payment matches requested id\", function () {",
+              "    pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get(\"paymentId\"));",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{API_URL}}/api/v1/payment/{{paymentId}}",
+          "host": [
+            "{{API_URL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payment",
+            "{{paymentId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment/{{paymentId}}",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment",
+                "{{paymentId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": \"6a5f0ce5adf88cd803641317\",\n    \"concept\": \"concepto\",\n    \"description\": \"descripcion\",\n    \"quantity\": 5000,\n    \"totalAmount\": 20.00,\n    \"origin\": \"sergio\",\n    \"destinatary\": \"gaby\",\n    \"paymentStatus\": \"PENDING\",\n    \"created\": \"2026-07-20T23:08:37.164\"\n}"
+        },
+        {
+          "name": "Error - Payment not found",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment/000000000000000000000000",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment",
+                "000000000000000000000000"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"httpStatus\": \"404 NOT_FOUND\",\n    \"message\": \"Payment Not Found\",\n    \"throwable\": null,\n    \"timestamp\": \"2026-07-21T06:27:38.7226949Z\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "04 - Update Payment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Payment status was updated\", function () {",
+              "    pm.expect(pm.response.json().paymentStatus).to.eql(\"PROCESSING\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"paymentStatus\": \"PROCESSING\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{API_URL}}/api/v1/payment/{{paymentId}}",
+          "host": [
+            "{{API_URL}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "payment",
+            "{{paymentId}}"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"paymentStatus\": \"PROCESSING\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment/{{paymentId}}",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment",
+                "{{paymentId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"id\": \"6a5f0ce5adf88cd803641317\",\n    \"concept\": \"concepto\",\n    \"description\": \"descripcion\",\n    \"quantity\": 5000,\n    \"totalAmount\": 20.00,\n    \"origin\": \"sergio\",\n    \"destinatary\": \"gaby\",\n    \"paymentStatus\": \"PROCESSING\",\n    \"created\": \"2026-07-20T23:08:37.164\"\n}"
+        },
+        {
+          "name": "Error - Payment not found",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"paymentStatus\": \"PROCESSING\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment/000000000000000000000000",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment",
+                "000000000000000000000000"
+              ]
+            }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"httpStatus\": \"404 NOT_FOUND\",\n    \"message\": \"Payment Not Found\",\n    \"throwable\": null,\n    \"timestamp\": \"2026-07-21T06:27:38.7226949Z\"\n}"
+        },
+        {
+          "name": "Error - Invalid status transition",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"paymentStatus\": \"EXPIRED\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment/{{paymentId}}",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment",
+                "{{paymentId}}"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"httpStatus\": \"400 BAD_REQUEST\",\n    \"message\": \"Invalid status transition\",\n    \"throwable\": null,\n    \"timestamp\": \"2026-07-21T06:27:38.7226949Z\"\n}"
+        },
+        {
+          "name": "Error - Invalid status value",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"paymentStatus\": \"BANANA\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{API_URL}}/api/v1/payment/{{paymentId}}",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment",
+                "{{paymentId}}"
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"httpStatus\": \"400 BAD_REQUEST\",\n    \"message\": \"Status is not valid\",\n    \"throwable\": null,\n    \"timestamp\": \"2026-07-21T06:27:38.7226949Z\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "paymentId",
+      "value": ""
+    },
+    {
+      "key": "API_URL",
+      "value": "http://localhost:8080",
+      "type": "default"
+    }
+  ]
+}
